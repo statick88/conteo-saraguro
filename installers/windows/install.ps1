@@ -29,7 +29,16 @@ $EnvironmentFile = Join-Path $InstallRoot ".env"
 $PasswordBytes = New-Object byte[] 24
 [System.Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($PasswordBytes)
 $DatabasePassword = [Convert]::ToHexString($PasswordBytes).ToLowerInvariant()
-@("CONTEO_DB_PASSWORD=$DatabasePassword", "CONTEO_PORT=$Port") | Set-Content -Path $EnvironmentFile -Encoding ascii
+$SessionBytes = New-Object byte[] 32
+[System.Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($SessionBytes)
+$SessionSecret = [Convert]::ToHexString($SessionBytes).ToLowerInvariant()
+$AdminBytes = New-Object byte[] 24
+[System.Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($AdminBytes)
+$AdminPassword = [Convert]::ToHexString($AdminBytes).ToLowerInvariant()
+$AdminUsername = "admin-local"
+@("CONTEO_DB_PASSWORD=$DatabasePassword", "CONTEO_PORT=$Port", "CONTEO_SESSION_SECRET=$SessionSecret", "CONTEO_BOOTSTRAP_ADMIN_USERNAME=$AdminUsername", "CONTEO_BOOTSTRAP_ADMIN_PASSWORD=$AdminPassword") | Set-Content -Path $EnvironmentFile -Encoding ascii
+Write-Host "Initial local administrator: $AdminUsername" -ForegroundColor Yellow
+Write-Host "Initial local administrator password (store it securely): $AdminPassword" -ForegroundColor Yellow
 
 Push-Location $InstallRoot
 try {
