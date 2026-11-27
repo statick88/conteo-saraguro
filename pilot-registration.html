@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es-EC"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Registrar acta · Conteo</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f4ef;color:#172b25;font:1rem/1.5 system-ui,sans-serif}header{padding:14px max(16px,calc((100% - 700px)/2));background:#172b25;color:#fff}main{max-width:732px;margin:auto;padding:16px}h1,h2,p{margin:0 0 .65em}h1{font-size:clamp(2rem,5vw,3rem);line-height:1.1}section,form{background:#fff;border:1px solid #9baea3;border-radius:12px;padding:18px;margin:12px 0}fieldset{border:0;padding:0;margin:0;min-width:0}label{display:block;font-weight:700}input,select,button{font:inherit;min-height:44px;border:1px solid #596d63;border-radius:8px;background:#fff;color:#172b25;padding:8px;margin-bottom:8px}input,select{display:block;width:100%}button{font-weight:700;cursor:pointer}button[type=submit],#corroborate{background:#204d39;color:#fff}button:disabled{opacity:.65}input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #985008;outline-offset:3px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 14px}#feedback:not(:empty){padding:12px;background:#e8f0e9;border-left:4px solid #316249}.notes{color:#39534a}summary{cursor:pointer}table{width:100%;table-layout:fixed;border-collapse:collapse}th,td{text-align:left;padding:8px 3px;border-bottom:1px solid #9baea3;overflow-wrap:anywhere}#review-key{overflow-wrap:anywhere}@media(max-width:350px){.grid{grid-template-columns:1fr}}
+</style>
+<header><strong>CONTEO · LOJA</strong> · Piloto local</header>
+<main><p><a href="/">Volver al inicio</a></p><h1>Registrar acta</h1><p><strong>Solo datos ficticios.</strong> No se adjuntan ni se guardan fotos. Consulta el acta de ejemplo por separado.</p>
+<form id="identify"><h2>1. Identifica el acta</h2><p class="notes">Ejemplos: DEMO-M03 para el acta y DEMO-07 para la mesa. Este piloto no lee códigos ni fotos.</p><fieldset id="identity"><div class="grid"><label>Número de acta<input id="act" pattern="DEMO-[A-Z0-9\-]{1,24}" maxlength="29" required autocomplete="off"></label><label>Tipo de acta<select id="kind"><option value="mesa">Mesa</option><option value="junta">Junta con desglose por mesa</option></select></label><label>Mesa<input id="mesa" pattern="DEMO-[A-Z0-9\-]{1,24}" maxlength="29" required autocomplete="off"></label><label>Dignidad<select id="dignity"><option value="mayor">Alcaldía</option><option value="province">Prefectura y viceprefectura</option><option value="council">Concejo urbano</option><option value="council-rural">Concejo rural</option><option value="parish">Junta parroquial rural</option></select></label></div><button type="submit">Consultar registro</button></fieldset></form>
+<p id="feedback" role="status" aria-atomic="true"></p><button type="button" id="reset" hidden>Registrar otra acta</button>
+<form id="capture" hidden><h2 id="capture-title" tabindex="-1">2. Ingresa los votos</h2><p>Los cuatro campos son obligatorios. Escribe <strong>0</strong> solo si el acta indica cero. No registres totales de junta sin desglose por mesa.</p><div class="grid"><label>Lista A<input id="list-a" type="number" inputmode="numeric" min="0" max="9999" step="1" required></label><label>Lista B<input id="list-b" type="number" inputmode="numeric" min="0" max="9999" step="1" required></label><label>Blancos<input id="blanks" type="number" inputmode="numeric" min="0" max="9999" step="1" required></label><label>Nulos<input id="nulls" type="number" inputmode="numeric" min="0" max="9999" step="1" required></label></div><button type="submit">Revisar datos</button></form>
+<section id="review" hidden><h2 id="review-title" tabindex="-1">3. Corrobora los datos</h2><p id="review-key"></p><p>Confirma que las cifras ingresadas coinciden con el documento. Una diferencia no reemplaza los votos ya registrados.</p><table><thead><tr><th scope="col">Campo</th><th scope="col">Ya registrado</th><th scope="col">Nueva captura</th></tr></thead><tbody id="comparison"></tbody></table><p id="comparison-note" class="notes"></p><button type="button" id="corroborate">Corroborar con el acta</button> <button type="button" id="back">Volver a editar</button></section>
+</main>
+<script>
+const q=id=>document.getElementById(id);
+const path='/pilot/actas-confirmadas';
+const fields=[['Lista A','list-a','DEMO-A'],['Lista B','list-b','DEMO-B'],['Blancos','blanks'],['Nulos','nulls']];
+let prior, identity, tally;
+function feedback(message){q('feedback').textContent=message;}
+q('identify').onsubmit=async event=>{
+ event.preventDefault();q('identity').disabled=true;
+ const key={process:'DEMO-2027',mesa:q('mesa').value,dignity:q('dignity').value};
+ feedback('Consultando registro…');
+ try{
+  const response=await fetch(path+'?'+new URLSearchParams(key));
+  if(response.status!==200&&response.status!==404)throw new Error();
+  prior=response.ok?(await response.json()).canonical:null;
+  identity={...key,act:q('act').value,kind:q('kind').value};
+  feedback(prior?'Ya existe una captura. Compara las cifras antes de corroborar.':'Sin captura para esta mesa y dignidad.');
+  q('capture').hidden=false;q('capture-title').focus();
+ }catch{feedback('No se pudo consultar el registro. No se guardó nada. Vuelve a intentar.');q('identity').disabled=false;}
+};
+q('capture').onsubmit=event=>{
+ event.preventDefault();
+ tally={options:{'DEMO-A':q('list-a').valueAsNumber,'DEMO-B':q('list-b').valueAsNumber},blanks:q('blanks').valueAsNumber,nulls:q('nulls').valueAsNumber};
+ q('review-key').textContent=[identity.act,identity.mesa,q('dignity').selectedOptions[0].textContent].join(' · ');
+ const table=q('comparison');table.replaceChildren();
+ let differences=0;
+ for(const [label,id,option] of fields){
+  const current=q(id).valueAsNumber,old=option?prior?.votes.options[option]:prior?.votes[id];
+  const changed=prior&&(old!==current);if(changed)differences++;
+  const row=table.insertRow();for(const text of [label,old??'—',changed?`${current} · difiere`:current])row.insertCell().textContent=text;
+ }
+ for(const [option,count] of Object.entries(prior?.votes.options??{}))if(!Object.hasOwn(tally.options,option)){
+  differences++;const row=table.insertRow();for(const text of [option,count,'No incluida · difiere'])row.insertCell().textContent=text;
+ }
+ q('comparison-note').textContent=prior?(differences?'Hay diferencias. Se conservarán ambas lecturas para revisión.':'Las cifras coinciden con la captura existente.'):'Esta será la primera captura para esta mesa y dignidad.';
+ q('capture').hidden=true;q('review').hidden=false;q('review-title').focus();
+};
+q('back').onclick=()=>{q('review').hidden=true;q('capture').hidden=false;q('capture-title').focus();};
+q('corroborate').onclick=async()=>{
+ q('corroborate').disabled=true;q('back').disabled=true;feedback('Guardando datos confirmados…');
+ try{
+  const response=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...identity,confirmed:true,votes:tally})});
+  const {status}=await response.json();
+  const outcomes={registered:[201,'Captura registrada.'],duplicate:[200,'Esta captura ya consta. No se volvió a sumar.'],corroborated:[200,'Captura corroborada. No se volvieron a sumar los votos.'],disputed:[409,'Diferencia guardada para revisión. La captura anterior no cambió.']};
+  const outcome=Object.hasOwn(outcomes,status)?outcomes[status]:null;
+  if(!outcome||response.status!==outcome[0])throw new Error();
+  feedback(outcome[1]);q('review').hidden=true;q('reset').hidden=false;q('reset').focus();
+ }catch{feedback('No se pudo confirmar el guardado. Conservamos lo ingresado en pantalla; puedes reintentar sin crear un duplicado.');}
+ finally{q('corroborate').disabled=false;q('back').disabled=false;}
+};
+q('reset').onclick=()=>{q('identify').reset();q('capture').reset();q('identity').disabled=false;q('reset').hidden=true;feedback('');q('act').focus();};
+</script></html>

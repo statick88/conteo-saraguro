@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="es-EC">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nueva acta · Conteo</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f8;color:#14243b;font:1rem/1.55 system-ui,sans-serif}header{background:#14243b;color:white}header div,main{max-width:69rem;margin:auto;padding:1.25rem}header div{display:flex;gap:.5rem 1.5rem;justify-content:space-between;flex-wrap:wrap}h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.1;margin:.4rem 0}h2{font-size:1.25rem;margin:0 0 .75rem}.eyebrow{font-weight:700;color:#425972;margin:1rem 0 0}.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem;margin-top:1.75rem;align-items:start}.panel{background:white;border:1px solid #becbd9;border-radius:1rem;padding:1.25rem;min-width:0}label{display:block;font-weight:700;margin-top:1rem}select,button{font:inherit;min-height:44px;border-radius:.4rem;padding:.5rem .75rem}select{width:100%;background:white;border:1px solid #5b6b80;color:inherit}button{font-weight:700;border:1px solid #5b6b80;color:#344762;background:#edf1f6}button:focus-visible,select:focus-visible{outline:3px solid #165aaa;outline-offset:3px}.notice{background:#fff4d9;color:#593710;padding:.8rem 1rem;border-left:4px solid #99621c}.steps{color:#425972}.candidate-list{list-style:none;padding:0}.candidate-list li{border-top:1px solid #becbd9;padding:.65rem 0}.candidate-list li>*{display:block}.candidate-list li span{color:#425972}.candidate-list li small{color:#344762;font-weight:700}[hidden]{display:none!important}.sample{margin-top:1.5rem;border-top:1px solid #becbd9;padding-top:1rem}@media(max-width:44rem){.layout{grid-template-columns:minmax(0,1fr)}}
+.candidate-list li>.candidate-person{display:flex;align-items:center;gap:.75rem;margin-top:.55rem}
+.candidate-person-info{min-width:0;overflow-wrap:anywhere}
+.candidate-person-info>*{display:block}
+.candidate-pair{list-style:none;padding:0}
+.prefecture-portrait,.member-portrait{flex:none;width:clamp(2.75rem,10vw,4rem);aspect-ratio:5/6;object-fit:contain;border:1px solid #d6e0eb;border-radius:.4rem;background:#f2f5f8}
+</style></head>
+<body><header><div><strong>Conteo</strong><span>Prototipo · Seguimiento no oficial</span></div></header>
+<main><p class="eyebrow">Elecciones Seccionales 2027</p><h1>Nueva acta</h1><p id="capture-territory"><strong>Territorio de captura:</strong> Saraguro, Loja</p><p>Selecciona la dignidad y la junta del acta. Consulta las candidaturas verificadas para la dignidad y circunscripción seleccionadas.</p>
+<div class="layout"><section class="panel" aria-labelledby="context-title"><h2 id="context-title">1. Identifica el acta</h2><label for="contest">Dignidad</label><select id="contest" aria-describedby="scope"><option value="mayor">Alcaldía</option><option value="parish">Junta parroquial</option><option value="council">Concejo urbano</option><option value="council-rural">Concejo rural</option><!-- province-only --><option value="province">Prefectura</option><!-- /province-only --></select><p id="scope" role="status">Circunscripción: cantón Saraguro.</p><div id="urban-district-field" hidden><label for="urban-district">Circunscripción urbana</label><select id="urban-district"><option value="">Selecciona una circunscripción</option><option value="1">Circunscripción urbana 1</option><option value="2">Circunscripción urbana 2</option></select><p class="steps">Consulta de candidaturas; no asigna una papeleta a la junta.</p></div>
+<label for="canton">Cantón</label><select id="canton"></select>
+<label for="parish">Parroquia</label><select id="parish"><option value="">Selecciona una parroquia</option></select>
+<label for="precinct">Recinto electoral</label><select id="precinct" disabled><option value="">Selecciona un recinto</option></select>
+<p id="zone-note" class="steps" role="status" hidden></p>
+<label for="board">Junta receptora del voto</label><select id="board" disabled aria-describedby="board-note"><option value="">Selecciona una junta</option></select>
+<p id="board-note" class="steps">11 parroquias, 18 recintos y 87 juntas. Fuente: distributivo del CNE, corte del 14 de octubre de 2026.</p>
+<!-- province-only --><p class="steps">Provincia de Loja: 16 cantones, 104 parroquias, 200 recintos y 1.312 juntas.</p><!-- /province-only --><div class="sample"><h2>2. Adjunta el acta</h2><p>La imagen original se mostrará junto a los votos durante la revisión.</p><button type="button" disabled>Adjuntar acta</button></div></section>
+<section class="panel" aria-labelledby="candidates-title"><h2 id="candidates-title">3. Candidaturas de esta papeleta</h2><div id="mayor-catalog">
+<p id="mayor-summary" role="status"></p>
+<ol class="candidate-list" aria-label="Candidaturas de Alcaldía"></ol>
+<p class="steps">Fuente: Voto Informado del CNE, consulta del <span id="mayor-source-date">23 de noviembre de 2026</span>. Se conserva el orden del portal; no se ha cotejado el orden de la papeleta.</p>
+<p class="notice"><strong>Consulta de solo lectura.</strong> La carga y el registro de actas reales no están habilitados.</p>
+</div>
+<!-- province-only --><div id="province-catalog" hidden>
+<p><strong>4 binomios verificados</strong> · Prefectura de Loja</p>
+<ol class="candidate-list" aria-label="Binomios de Prefectura y Viceprefectura"></ol>
+<p class="steps">Retratos de Voto Informado guardados en el sistema. Los iconos genéricos del portal no se muestran como logotipos.</p>
+<p class="steps">Fuente: Voto Informado del CNE, consulta del 23 de noviembre de 2026. Se conserva el orden del portal; no se ha cotejado el orden de la papeleta.</p>
+<p class="notice"><strong>Consulta de solo lectura.</strong> La carga y el registro de actas reales no están habilitados.</p>
+</div>
+<!-- /province-only -->
+<div id="list-catalog" hidden>
+<p id="list-summary" role="status"></p><ol id="list-entries" class="candidate-list" aria-label="Listas oficiales"></ol>
+<p class="steps">Fuente: Voto Informado del CNE, consulta del <span id="list-source-date">23 de noviembre de 2026</span>. Se conserva el orden del portal; no se ha cotejado el orden de la papeleta.</p>
+<p class="notice"><strong>Consulta de solo lectura.</strong> La carga y el registro de actas reales no están habilitados.</p>
+</div>
+<p id="catalog-pending" class="notice" hidden><strong>Catálogo CNE no verificado</strong><br><span id="pending-reason">Selecciona la parroquia para consultar sus listas.</span> La carga y el registro permanecen deshabilitados.</p>
+<button type="button" disabled>Guardar borrador</button></section></div>
+</main>
+<script id="installation-data" type="application/json">{{installation-data}}</script>
+<script id="territory-data" type="application/json">{{territory-data}}</script>
+<script id="list-data" type="application/json">{{list-data}}</script>
+<script id="canton-media-data" type="application/json">{{canton-media-data}}</script>
+<script id="prefecture-media-data" type="application/json">{{prefecture-media-data}}</script>
+<script id="loja-canton-data" type="application/json">{{loja-canton-data}}</script>
+<script id="olmedo-canton-data" type="application/json">{{olmedo-canton-data}}</script>
+<script id="quilanga-canton-data" type="application/json">{{quilanga-canton-data}}</script>
+<script id="sozoranga-canton-data" type="application/json">{{sozoranga-canton-data}}</script>
+<script id="pindal-canton-data" type="application/json">{{pindal-canton-data}}</script>
+<script id="celica-canton-data" type="application/json">{{celica-canton-data}}</script>
+<script id="chaguarpamba-canton-data" type="application/json">{{chaguarpamba-canton-data}}</script>
+<script id="gonzanama-canton-data" type="application/json">{{gonzanama-canton-data}}</script>
+<script id="macara-canton-data" type="application/json">{{macara-canton-data}}</script>
+<script id="catamayo-canton-data" type="application/json">{{catamayo-canton-data}}</script>
+<script id="zapotillo-canton-data" type="application/json">{{zapotillo-canton-data}}</script>
+<script id="puyango-canton-data" type="application/json">{{puyango-canton-data}}</script>
+<script id="espindola-canton-data" type="application/json">{{espindola-canton-data}}</script>
+<script id="calvas-canton-data" type="application/json">{{calvas-canton-data}}</script>
+<script id="paltas-canton-data" type="application/json">{{paltas-canton-data}}</script>
+<script>
+const readCatalog = id => JSON.parse(document.getElementById(id)?.textContent ?? '{}');
+const installation = readCatalog('installation-data');
+const {cantons} = readCatalog('territory-data');
+const contest = document.querySelector('#contest');
+const canton = document.querySelector('#canton');
+const parish = document.querySelector('#parish');
+const precinct = document.querySelector('#precinct');
+const board = document.querySelector('#board');
+const scope = document.querySelector('#scope');
+const mayorCatalog = document.querySelector('#mayor-catalog');
+const provinceCatalog = document.querySelector('#province-catalog');
+const pendingCatalog = document.querySelector('#catalog-pending');
+const listData = readCatalog('list-data');
+const lojaCantonData = readCatalog('loja-canton-data');
+const olmedoCantonData = readCatalog('olmedo-canton-data');
+const quilangaCantonData = readCatalog('quilanga-canton-data');
+const sozorangaCantonData = readCatalog('sozoranga-canton-data');
+const pindalCantonData = readCatalog('pindal-canton-data');
+const celicaCantonData = readCatalog('celica-canton-data');
+const chaguarpambaCantonData = readCatalog('chaguarpamba-canton-data');
+const gonzanamaCantonData = readCatalog('gonzanama-canton-data');
+const macaraCantonData = readCatalog('macara-canton-data');
+const catamayoCantonData = readCatalog('catamayo-canton-data');
+const zapotilloCantonData = readCatalog('zapotillo-canton-data');
+const puyangoCantonData = readCatalog('puyango-canton-data');
+const espindolaCantonData = readCatalog('espindola-canton-data');
+const calvasCantonData = readCatalog('calvas-canton-data');
+const paltasCantonData = readCatalog('paltas-canton-data');
+const singleDistrictCatalogs = new Map([olmedoCantonData, quilangaCantonData, sozorangaCantonData, pindalCantonData, celicaCantonData, chaguarpambaCantonData, gonzanamaCantonData, macaraCantonData, catamayoCantonData, zapotilloCantonData, puyangoCantonData, espindolaCantonData, calvasCantonData, paltasCantonData].map(data => [data.canton, data]));
+const districtField = document.querySelector('#urban-district-field');
+const urbanDistrict = document.querySelector('#urban-district');
+const listCatalog = document.querySelector('#list-catalog');
+const listSummary = document.querySelector('#list-summary');
+const listEntries = document.querySelector('#list-entries');
+const pendingReason = document.querySelector('#pending-reason');
+const zoneNote = document.querySelector('#zone-note');
+
+function fill(select, placeholder, items) {
+  select.replaceChildren(...(placeholder ? [new Option(placeholder, '')] : []));
+  for (const [label, value] of items) select.add(new Option(label, value));
+  select.disabled = items.length === 0;
+}
+
+function selectedCanton() { return cantons.find(item => item.id === canton.value); }
+function selectedParish() { return selectedCanton().parishes.find(item => item.id === parish.value); }
+
+function renderCanton() {
+  const active = selectedCanton();
+  urbanDistrict.value = '';
+  const name = displayCanton();
+  document.querySelector('#capture-territory').lastChild.textContent = ` ${name}, ${installation?.province ?? 'Loja'}`;
+  const precincts = active.parishes.flatMap(item => item.precincts);
+  document.querySelector('#board-note').textContent = `${active.parishes.length} parroquias, ${precincts.length} recintos y ${precincts.reduce((total, item) => total + item.boards.length, 0)} juntas. Fuente: distributivo del CNE, corte del 14 de octubre de 2026.`;
+  fill(parish, 'Selecciona una parroquia', active.parishes.map(item => [item.name, item.id]));
+  fill(precinct, 'Selecciona un recinto', []);
+  renderBoards();
+  renderScope();
+}
+
+function displayCanton() { return selectedCanton().name.toLocaleLowerCase('es').replace(/(^|\s)\p{L}/gu, letter => letter.toLocaleUpperCase('es')); }
+
+function renderScope() {
+  const scopes = {
+    mayor: 'cantón ' + displayCanton(),
+    parish: selectedParish()?.name || 'parroquia de la junta seleccionada',
+    council: 'urbana; asignación por junta pendiente de verificar',
+    'council-rural': 'rural; asignación por junta pendiente de verificar',
+    province: 'provincia de Loja'
+  };
+  scope.textContent = 'Circunscripción: ' + scopes[contest.value] + '.';
+  const localCatalog = installation?.roster ?? singleDistrictCatalogs.get(canton.value);
+  const catalogDate = localCatalog?.checkedOn
+    ? new Intl.DateTimeFormat('es-EC', {dateStyle: 'long', timeZone: 'UTC'}).format(new Date(localCatalog.checkedOn))
+    : '23 de noviembre de 2026';
+  document.querySelector('#mayor-source-date').textContent = catalogDate;
+  document.querySelector('#list-source-date').textContent = catalogDate;
+  const mayorEntries = installation ? (localCatalog.mayor ?? []) : canton.value === '305' ? listData.mayor
+    : canton.value === lojaCantonData.canton ? lojaCantonData.mayor : (localCatalog?.mayor ?? []);
+  mayorCatalog.hidden = contest.value !== 'mayor' || mayorEntries.length === 0;
+  renderSimpleCatalog(mayorCatalog, mayorCatalog.hidden ? [] : mayorEntries);
+  const mayorPortraits = cantonMedia[canton.value]?.mayor;
+  if (mayorPortraits && !mayorCatalog.hidden) {
+    for (const row of mayorCatalog.querySelectorAll('[data-cne-record]')) {
+      const name = row.querySelector('strong');
+      const portrait = mayorPortraits[row.dataset.cneRecord]?.[1];
+      if (!portrait || name?.textContent !== portrait.name) continue;
+      const photo = element('img');
+      photo.className = 'member-portrait';
+      photo.src = portrait.src;
+      photo.alt = `Retrato de ${portrait.name}`;
+      name.closest('.candidate-person').prepend(photo);
+    }
+  }
+  document.querySelector('#mayor-summary').textContent = mayorCatalog.hidden ? '' : `${mayorEntries.length} candidaturas verificadas · Alcaldía de ${displayCanton()}`;
+  districtField.hidden = !(canton.value === lojaCantonData.canton && contest.value === 'council');
+  if (provinceCatalog) provinceCatalog.hidden = contest.value !== 'province';
+  renderListCatalog();
+}
+
+function element(tag, text) {
+  const node = document.createElement(tag);
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+
+function renderSimpleCatalog(container, entries, roles = []) {
+  const list = container.querySelector('ol');
+  list.replaceChildren();
+  for (const entry of entries) {
+    const li = element('li');
+    li.dataset.cneRecord = entry.id;
+    li.append(element('span', `Lista ${entry.list} · ${entry.party}`));
+    entry.candidates.forEach((name, index) => {
+      li.append(candidatePerson(name, roles[index]));
+    });
+    if (entry.followed) li.append(element('small', 'Organización de seguimiento'));
+    list.append(li);
+  }
+}
+
+function renderListCatalog() {
+  const kind = contest.value;
+  let lists;
+  if (installation) {
+    const roster = installation.roster;
+    if (kind === 'parish') lists = roster.parish?.[parish.value];
+    if (kind === 'council' || kind === 'council-rural') lists = roster[kind];
+  } else if (canton.value === '305') {
+    if (kind === 'parish') lists = listData.parish[parish.value];
+    if (kind === 'council' || kind === 'council-rural') lists = listData[kind];
+  } else if (canton.value === lojaCantonData.canton) {
+    if (kind === 'parish') lists = lojaCantonData.parish[parish.value];
+    if (kind === 'council') lists = lojaCantonData.urban[urbanDistrict.value];
+    if (kind === 'council-rural') lists = lojaCantonData[kind];
+  } else {
+    const localCatalog = installation?.roster ?? singleDistrictCatalogs.get(canton.value);
+    if (kind === 'parish') lists = localCatalog?.parish[parish.value];
+    if (kind === 'council' || kind === 'council-rural') lists = localCatalog?.[kind];
+  }
+  listCatalog.hidden = !lists;
+  pendingCatalog.hidden = !listCatalog.hidden || !mayorCatalog.hidden || (provinceCatalog && !provinceCatalog.hidden);
+  if (!districtField.hidden && !urbanDistrict.value) {
+    pendingReason.textContent = 'Selecciona la circunscripción urbana para consultar las listas de Loja.';
+  } else if (kind === 'parish' && (installation || canton.value === '305' || canton.value === lojaCantonData.canton || singleDistrictCatalogs.has(canton.value))) {
+    pendingReason.textContent = parish.value ? 'No se muestra un catálogo de vocalías rurales para esta parroquia.'
+      : 'Selecciona la parroquia para consultar sus listas de vocalías rurales.';
+  } else {
+    pendingReason.textContent = 'Las candidaturas de esta dignidad aún no están incorporadas para este territorio.';
+  }
+  listEntries.replaceChildren();
+  if (!lists) return;
+  const district = kind === 'parish' ? selectedParish().name : !districtField.hidden
+    ? `Circunscripción urbana ${urbanDistrict.value} de ${displayCanton()}` : displayCanton();
+  listSummary.textContent = `${lists.length} listas verificadas · ${district}`;
+  const media = cantonMedia[canton.value];
+  const councilScope = kind === 'council' && canton.value === lojaCantonData.canton
+    ? `council-${urbanDistrict.value}` : kind;
+  const localPortraits = kind === 'parish' ? media?.parish?.[parish.value] : media?.council?.[councilScope];
+  for (const list of lists) {
+    const li = element('li');
+    li.dataset.cneRecord = list.id;
+    li.append(element('strong', `Lista ${list.list} · ${list.party}`));
+    if (list.party === 'MOVIMIENTO CENTRO DEMOCRÁTICO' && list.list === '1') {
+      li.append(element('small', 'Organización de seguimiento'));
+    }
+    const members = element('ul');
+    members.className = 'candidate-pair';
+    const portraits = localPortraits?.[list.id];
+    for (const [index, [principal, alternate]] of list.members.entries()) {
+      const member = element('li');
+      const rank = index + 1;
+      for (const [role, label, name] of [['principal', 'Principal', principal], ['suplente', 'Suplente', alternate]]) {
+        const person = candidatePerson(name, label);
+        appendMemberPortrait(person, portraits, rank, role, name);
+        member.append(person);
+      }
+      members.append(member);
+    }
+    li.append(members);
+    listEntries.append(li);
+  }
+}
+
+function candidatePerson(name, role) {
+  const row = element('div');
+  row.className = 'candidate-person';
+  const info = element('div');
+  info.className = 'candidate-person-info';
+  if (role) info.append(element('span', role));
+  info.append(element('strong', name));
+  row.append(info);
+  return row;
+}
+
+function appendMemberPortrait(person, portraits, rank, role, name) {
+  const portrait = portraits?.[`${rank}-${role}`];
+  if (!portrait || portrait.name !== name) return;
+  const photo = element('img');
+  photo.className = 'member-portrait';
+  photo.alt = `Retrato de ${name}`;
+  photo.dataset.rank = rank;
+  photo.dataset.role = role;
+  photo.src = portrait.src;
+  person.prepend(photo);
+}
+
+function renderBoards() {
+  const site = selectedParish()?.precincts.find(item => item.id === precinct.value);
+  zoneNote.hidden = !site?.zone.name;
+  zoneNote.textContent = site?.zone.name ? 'Zona electoral: ' + site.zone.name : '';
+  const labels = {F: 'Femenina', M: 'Masculina'};
+  fill(board, 'Selecciona una junta', site?.boards.map(({series, number}) => [
+    `Junta ${number} · ${labels[series]}`, `${site.id}:${series}:${number}`
+  ]) || []);
+}
+
+const cantonMedia = readCatalog('canton-media-data');
+if (provinceCatalog) {
+  renderSimpleCatalog(provinceCatalog, listData.province, ['Prefecto', 'Viceprefecta']);
+const prefecturePortraits = readCatalog('prefecture-media-data');
+for (const row of provinceCatalog.querySelectorAll('ol > li')) {
+  const portraits = prefecturePortraits[row.dataset.cneRecord];
+  for (const [index, name] of [...row.querySelectorAll('strong')].entries()) {
+    const portrait = portraits?.[index + 1];
+    if (!portrait || portrait.name !== name.textContent) continue;
+    const image = element('img');
+    image.className = 'prefecture-portrait';
+    image.alt = `Retrato de ${portrait.name}`;
+    image.src = portrait.src;
+    name.closest('.candidate-person').prepend(image);
+  }
+}
+}
+fill(canton, null, cantons.map(item => [item.name, item.id]));
+canton.value = installation?.canton ?? '305';
+if (installation) canton.disabled = true;
+canton.addEventListener('change', renderCanton);
+renderCanton();
+parish.addEventListener('change', () => {
+  fill(precinct, 'Selecciona un recinto', selectedParish()?.precincts.map(item => [
+    item.zone.name ? `${item.name} · ${item.zone.name}` : item.name, item.id
+  ]) || []);
+  renderBoards();
+  renderScope();
+});
+precinct.addEventListener('change', renderBoards);
+contest.addEventListener('change', renderScope);
+urbanDistrict.addEventListener('change', renderScope);
+</script></body></html>

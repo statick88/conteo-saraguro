@@ -1,0 +1,7 @@
+{
+  "title": "Conteo · Carga de actas",
+  "brief": "Conteo es el producto; Loja es la provincia y Saraguro el cantón inicial. Selector basado en el distributivo del CNE: 16 cantones, 104 parroquias, 200 recintos y 1.312 juntas. Muestra los catálogos verificados de Alcaldía, Prefectura, Concejo urbano y rural y vocalías de las diez parroquias rurales. La carga y el registro de actas siguen deshabilitados.",
+  "artboards": [
+    {"file": "01-captura.html", "title": "Nueva acta — Selector territorial", "tradeoff": "Cantón, parroquia, recinto y junta en cascada. Prefectura comparte un catálogo provincial; las candidaturas cantonales no se reutilizan fuera de Saraguro.", "width": 1440, "height": 900}
+  ]
+}

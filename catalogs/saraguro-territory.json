@@ -1,0 +1,608 @@
+{
+  "event": "seccionales-cpccs-2027",
+  "cutoff": "2026-10-14",
+  "sha256": "ad63a088ed00b445fa6bd4eea4c98581d34f1e079231a93e0309aed9676eac58",
+  "province": "11",
+  "cantons": [
+    {
+      "id": "305",
+      "name": "SARAGURO",
+      "parishes": [
+        {
+          "id": "1165",
+          "name": "EL PARAISO DE CELEN",
+          "precincts": [
+            {
+              "id": "890",
+              "name": "UE PEDRO VICENTE MALDONADO",
+              "zone": {
+                "id": "0",
+                "name": ""
+              },
+              "boards": [
+                {
+                  "series": "F",
+                  "number": 1
+                },
+                {
+                  "series": "F",
+                  "number": 2
+                },
+                {
+                  "series": "F",
+                  "number": 3
+                },
+                {
+                  "series": "F",
+                  "number": 4
+                },
+                {
+                  "series": "M",
+                  "number": 1
+                },
+                {
+                  "series": "M",
+                  "number": 2
+                },
+                {
+                  "series": "M",
+                  "number": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "1190",
+          "name": "EL TABLON",
+          "precincts": [
+            {
+              "id": "2934",
+              "name": "EGB REINO DE QUITO",
+              "zone": {
+                "id": "0",
+                "name": ""
+              },
+              "boards": [
+                {
+                  "series": "F",
+                  "number": 1
+                },
+                {
+                  "series": "M",
+                  "number": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2280",
+          "name": "LLUZHAPA",
+          "precincts": [
+            {
+              "id": "2674",
+              "name": "UE LATACUNGA",
+              "zone": {
+                "id": "0",
+                "name": ""
+              },
+              "boards": [
+                {
+                  "series": "F",
+                  "number": 1
+                },
+                {
+                  "series": "F",
+                  "number": 2
+                },
+                {
+                  "series": "M",
+                  "number": 1
+                },
+                {
+                  "series": "M",
+                  "number": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2360",
+          "name": "MANU",
+          "precincts": [
+            {
+              "id": "1081",
+              "name": "EGB NATAL ORELLANA",
+              "zone": {
+                "id": "1",
+                "name": "MANU"
+              },
+              "boards": [
+                {
+                  "series": "F",
+                  "number": 1
+                },
+                {
+                  "series": "F",
+                  "number": 2
+                },
+                {
+                  "series": "F",
+                  "number": 3
+                },
+                {
+                  "series": "F",
+                  "number": 4
+                },
+                {
+                  "series": "M",
+                  "number": 1
+                },
+                {
+                  "series": "M",
+                  "number": 2
+                },
+                {
+                  "series": "M",
+                  "number": 3
+                }
+              ]
+            },
+            {
+              "id": "2742",
+              "name": "EGB AGUSTÍN CELI",
+              "zone": {
+                "id": "2",
+                "name": "TAGUARCOCHA"
+              },
+              "boards": [
+                {
+                  "series": "F",
+                  "number": 1
+                },
+                {
+                  "series": "M",
+                  "number": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "3340",
+          "name": "SAN ANTONIO DE CUMBE",
+          "precincts": [
+            {
+              "id": "2903",
+              "name": "EGB MANUEL CRUZ MUÑOZ",
+              "zone": {
+                "id": "2",
+                "name": "CHAMICAL"
+              },
+              "boards": [
+                {
+                  "series": "F",
+                  "number": 1
+                },
+                {
+                  "series": "M",
+                  "number": 1
+                }
+              ]
+            },
+            {
+              "id": "2899",
+              "name": "EGB MARÍA FLORINDA ARMIJOS",
+              "zone": {
+                "id": "3",
+                "name": "GUELEDEL"
+              },
+              "boards": [
+                {
+                  "series": "F",
+                  "number": 1
+                },
+                {
+                  "series": "M",
+                  "number": 1
+                }
+              ]
+            },
+            {
+              "id": "2941",
+              "name": "UE SAN ANTONIO",
+              "zone": {
+                "id": "1",
+                "name": "SAN ANTONIO DE CUMBE"
+              },
+              "boards": [
+                {
+                  "series": "F",
+                  "number": 1
+                },
+                {
+                  "series": "F",
+                  "number": 2
+                },
+                {
+                  "series": "M",
+                  "number": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "3600",
+          "name": "SAN PABLO DE TENTA",
+          "precincts": [
+            {
+              "id": "8304",
+              "name": "UE FRANCISCO CAMPOS",
+              "zone": {
+                "id": "0",
+                "name": ""
+              },
+              "boards": [
+                {
+                  "series": "F",
+                  "number": 1
+                },
+                {
+                  "series": "F",
+                  "number": 2
+                },
+                {
+                  "series": "F",
+                  "number": 3
+                },
+                {
+                  "series": "F",
+                  "number": 4
+                },
+                {
+                  "series": "M",
+                  "number": 1
+                },
+                {
+                  "series": "M",
+                  "number": 2
+                },
+                {
+                  "series": "M",
+                  "number": 3
+                },
+                {
+                  "series": "M",
+                  "number": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "3665",
+          "name": "SAN SEBASTIAN DE YULUC",
+          "precincts": [
+            {
+              "id": "2751",
+              "name": "EGB MACHALA",
+              "zone": {
+                "id": "1",
+                "name": "SAN SEBASTIAN DE YULOG"
+              },
+              "boards": [
+                {
+                  "series": "F",
+                  "number": 1
+                },
+                {
+                  "series": "M",
+                  "number": 1
+                }
+              ]
+            },
+            {
+              "id": "2750",
+              "name": "EGB CIUDAD DE SARAGURO",
+              "zone": {
+                "id": "2",
+                "name": "UCHUCAY"
+              },
+              "boards": [
+                {
+                  "series": "F",
+                  "number": 1
+                },
+                {
+                  "series": "M",
+                  "number": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "6075",
+          "name": "SARAGURO",
+          "precincts": [
+            {
+              "id": "2995",
+              "name": "UE FISCOMISIONAL SANTA MARIANA DE JESÚS",
+              "zone": {
+                "id": "0",
+                "name": ""
+              },
+              "boards": [
+                {
+                  "series": "F",
+                  "number": 11
+                },
+                {
+                  "series": "F",
+                  "number": 12
+                },
+                {
+                  "series": "F",
+                  "number": 13
+                },
+                {
+                  "series": "F",
+                  "number": 14
+                },
+                {
+                  "series": "M",
+                  "number": 11
+                },
+                {
+                  "series": "M",
+                  "number": 12
+                }
+              ]
+            },
+            {
+              "id": "503",
+              "name": "UE SARAGURO COLEGIO",
+              "zone": {
+                "id": "0",
+                "name": ""
+              },
+              "boards": [
+                {
+                  "series": "F",
+                  "number": 1
+                },
+                {
+                  "series": "F",
+                  "number": 2
+                },
+                {
+                  "series": "F",
+                  "number": 3
+                },
+                {
+                  "series": "F",
+                  "number": 4
+                },
+                {
+                  "series": "F",
+                  "number": 5
+                },
+                {
+                  "series": "F",
+                  "number": 6
+                },
+                {
+                  "series": "M",
+                  "number": 1
+                },
+                {
+                  "series": "M",
+                  "number": 2
+                },
+                {
+                  "series": "M",
+                  "number": 3
+                },
+                {
+                  "series": "M",
+                  "number": 4
+                },
+                {
+                  "series": "M",
+                  "number": 5
+                },
+                {
+                  "series": "M",
+                  "number": 6
+                }
+              ]
+            },
+            {
+              "id": "499",
+              "name": "UE SARAGURO ESCUELA",
+              "zone": {
+                "id": "0",
+                "name": ""
+              },
+              "boards": [
+                {
+                  "series": "F",
+                  "number": 7
+                },
+                {
+                  "series": "F",
+                  "number": 8
+                },
+                {
+                  "series": "F",
+                  "number": 9
+                },
+                {
+                  "series": "F",
+                  "number": 10
+                },
+                {
+                  "series": "M",
+                  "number": 7
+                },
+                {
+                  "series": "M",
+                  "number": 8
+                },
+                {
+                  "series": "M",
+                  "number": 9
+                },
+                {
+                  "series": "M",
+                  "number": 10
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "3815",
+          "name": "SELVA ALEGRE",
+          "precincts": [
+            {
+              "id": "8067",
+              "name": "UE VICENTE BASTIDAS REINOSO",
+              "zone": {
+                "id": "0",
+                "name": ""
+              },
+              "boards": [
+                {
+                  "series": "F",
+                  "number": 1
+                },
+                {
+                  "series": "F",
+                  "number": 2
+                },
+                {
+                  "series": "F",
+                  "number": 3
+                },
+                {
+                  "series": "M",
+                  "number": 1
+                },
+                {
+                  "series": "M",
+                  "number": 2
+                },
+                {
+                  "series": "M",
+                  "number": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "310",
+          "name": "SUMAYPAMBA",
+          "precincts": [
+            {
+              "id": "2748",
+              "name": "EGB ROSALINO MONTAÑO ARMIJOS",
+              "zone": {
+                "id": "2",
+                "name": "MOSTAZAPAMBA"
+              },
+              "boards": [
+                {
+                  "series": "F",
+                  "number": 1
+                },
+                {
+                  "series": "M",
+                  "number": 1
+                }
+              ]
+            },
+            {
+              "id": "2749",
+              "name": "UE ORILLAS DE JUBONES",
+              "zone": {
+                "id": "1",
+                "name": "SUMAYPAMBA"
+              },
+              "boards": [
+                {
+                  "series": "F",
+                  "number": 1
+                },
+                {
+                  "series": "M",
+                  "number": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "4145",
+          "name": "URDANETA/PAQUISHAPA",
+          "precincts": [
+            {
+              "id": "523",
+              "name": "UE VIRGILIO ABARCA MONTESINOS",
+              "zone": {
+                "id": "0",
+                "name": ""
+              },
+              "boards": [
+                {
+                  "series": "F",
+                  "number": 1
+                },
+                {
+                  "series": "F",
+                  "number": 2
+                },
+                {
+                  "series": "F",
+                  "number": 3
+                },
+                {
+                  "series": "F",
+                  "number": 4
+                },
+                {
+                  "series": "F",
+                  "number": 5
+                },
+                {
+                  "series": "M",
+                  "number": 1
+                },
+                {
+                  "series": "M",
+                  "number": 2
+                },
+                {
+                  "series": "M",
+                  "number": 3
+                },
+                {
+                  "series": "M",
+                  "number": 4
+                },
+                {
+                  "series": "M",
+                  "number": 5
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

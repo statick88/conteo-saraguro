@@ -1,0 +1,813 @@
+{
+  "mayor": [
+    {
+      "id": "553",
+      "list": "1",
+      "party": "Movimiento Centro Democrático",
+      "candidates": [
+        "JAIRO MONTAÑO ARMIJOS"
+      ],
+      "followed": true
+    },
+    {
+      "id": "8393",
+      "list": "2",
+      "party": "Partido Unidad Popular",
+      "candidates": [
+        "WILMER CONTENTO"
+      ]
+    },
+    {
+      "id": "10437",
+      "list": "6-8",
+      "party": "Social Demócrata",
+      "candidates": [
+        "GEMA DUARTE"
+      ]
+    },
+    {
+      "id": "12038",
+      "list": "17-18",
+      "party": "Gente Nueva",
+      "candidates": [
+        "BAGNER SARANGO"
+      ]
+    }
+  ],
+  "council": [
+    {
+      "id": "8779",
+      "list": "1",
+      "party": "MOVIMIENTO CENTRO DEMOCRÁTICO",
+      "members": [
+        [
+          "EVELYN PACHAR",
+          "DEYBERTH SANCHEZ"
+        ],
+        [
+          "MARCO MAITA",
+          "ANSHY GUALAN"
+        ]
+      ]
+    },
+    {
+      "id": "8399",
+      "list": "2",
+      "party": "PARTIDO UNIDAD POPULAR",
+      "members": [
+        [
+          "MARCO VICENTE GUAMAN POMA",
+          "GABRIELA YADIRA CABRERA TAPIA"
+        ],
+        [
+          "MICHELLE UREÑA CAMPOVERDE",
+          "HERNAN ENRIQUE SOSORANGA PAQUI"
+        ]
+      ]
+    },
+    {
+      "id": "11231",
+      "list": "17-18",
+      "party": "GENTE NUEVA",
+      "members": [
+        [
+          "MANUEL GUAMAN GUAILLAS",
+          "MARIA ORDOÑEZ GUAMAN"
+        ],
+        [
+          "ERIKA REQUENES SUQUILANDA",
+          "KELVIN ORDOÑEZ ZHAGUI"
+        ]
+      ]
+    }
+  ],
+  "council-rural": [
+    {
+      "id": "6369",
+      "list": "1",
+      "party": "MOVIMIENTO CENTRO DEMOCRÁTICO",
+      "members": [
+        [
+          "LEONIDAS SALINAS",
+          "MAYRA ORDOÑEZ"
+        ],
+        [
+          "VIVIANA PUGLLA",
+          "KEVIN VEINTIMILLA"
+        ],
+        [
+          "CRISTIAN ARMIJOS",
+          "DANIELA MIRANDA"
+        ]
+      ]
+    },
+    {
+      "id": "8642",
+      "list": "2",
+      "party": "PARTIDO UNIDAD POPULAR",
+      "members": [
+        [
+          "LIZETH YOMARA CABRERA CABRERA",
+          "NAMCELA MACAS MANUEL ANIVAL"
+        ],
+        [
+          "STIVEN ULLAGUARI ARIAS",
+          "ANDREA ARMIJOS"
+        ],
+        [
+          "MARIA ISABEL CHALAN GUALAN",
+          "SARANGO GUALAN LUIS ALBERTO"
+        ]
+      ]
+    },
+    {
+      "id": "12032",
+      "list": "17-18",
+      "party": "GENTE NUEVA",
+      "members": [
+        [
+          "LOURDES JAPON GUALAN",
+          "JORGE GONZALEZ GONZALEZ"
+        ],
+        [
+          "IVAN MORA TITUANA",
+          "CARMEN GARCIA VASQUEZ"
+        ],
+        [
+          "SAMANTHA GONZALEZ MACAS",
+          "JOSE ERREYES LABANDA"
+        ]
+      ]
+    }
+  ],
+  "parish": {
+    "1165": [
+      {
+        "id": "4005",
+        "list": "1",
+        "party": "MOVIMIENTO CENTRO DEMOCRÁTICO",
+        "members": [
+          [
+            "YOSSIBEL MALDONADO",
+            "LENIN RAMON"
+          ],
+          [
+            "MANUEL VERA",
+            "MARIANA MALDONADO"
+          ],
+          [
+            "NANCY LABANDA",
+            "EYMER RODRIGUEZ"
+          ],
+          [
+            "VICTOR ORTEGA",
+            "JHULY GUALAN"
+          ],
+          [
+            "IRMA PACHECO",
+            "JOSE LUIS RODRIGUEZ"
+          ]
+        ]
+      },
+      {
+        "id": "7988",
+        "list": "2",
+        "party": "PARTIDO UNIDAD POPULAR",
+        "members": [
+          [
+            "ANGEL DE JESUS MEDINA MEDINA",
+            "ROSA ELVIRA LABANDA LABANDA"
+          ],
+          [
+            "VALERIA TORRES LABANDA",
+            "LUIS EDUARDO CABRERA MACAS"
+          ],
+          [
+            "JOSE LORENZO BERMEO VERA",
+            "MONICA ELISABETH OCHOA RAMON"
+          ],
+          [
+            "PIEDAD ARMIJOS GONZALEZ",
+            "HENRY EDUARDO ORTEGA LABANDA"
+          ],
+          [
+            "LUIS ANTONIO NAMICELA VERA",
+            "MARTHA INES ORTEGA PINEDA"
+          ]
+        ]
+      }
+    ],
+    "1190": [
+      {
+        "id": "6696",
+        "list": "1",
+        "party": "MOVIMIENTO CENTRO DEMOCRÁTICO",
+        "members": [
+          [
+            "SIXTO JACOME",
+            "ERIKA PINDO"
+          ],
+          [
+            "LUCY ESPINOZA",
+            "SEGUNDO ARMIJOS"
+          ],
+          [
+            "ANDRES MARIN",
+            "SORAYA CARCHI"
+          ],
+          [
+            "ALEXANDRA DELEC",
+            "CARLOS CORONEL"
+          ],
+          [
+            "IBAN ESPINOZA",
+            "FLOR ROMERO"
+          ]
+        ]
+      },
+      {
+        "id": "12047",
+        "list": "18",
+        "party": "MOVIMIENTO DE UNIDAD PLURINACIONAL PACHAKUTIK",
+        "members": [
+          [
+            "ANDERSON TOLEDO SOLANO",
+            "ELSY SIGUENZA ERRAEZ"
+          ],
+          [
+            "KARLA ORDOÑEZ NAULA",
+            "MANUEL ROMERO"
+          ],
+          [
+            "KLERMO GONZALEZ PIEDRA",
+            "EVELYN ESPINOZA TOLEDO"
+          ],
+          [
+            "MICAELA RAMON TOLEDO",
+            "JASON ALVARADO DUTA"
+          ],
+          [
+            "CLAUDIO CABRERA",
+            "DAYANA ULLOA ARMIJOS"
+          ]
+        ]
+      },
+      {
+        "id": "10686",
+        "list": "62",
+        "party": "MOVIMIENTO CONVOCATORIA POR LA UNIDAD PROVINCIAL",
+        "members": [
+          [
+            "WALTER FRANCISCO CARCHE MUZHA",
+            "GINA MARIBEL ROMERO ORTEGA"
+          ],
+          [
+            "ROSA FANNY MARIN TOLEDO",
+            "LUIS ALBERTO MALDONADO"
+          ],
+          [
+            "VICTOR ANIBAL PIEDRA ALVARADO",
+            "ANA ALEXANDRA AREVALO AREVALO"
+          ],
+          [
+            "ROSA MATILDE OGOÑO PAUTA",
+            "CRISTHIAN ALEJANDRO CARCHI"
+          ],
+          [
+            "EDINSON FABIAN MARTINEZ VEGA",
+            "LILIA VERONICA DELEG CHUCHUCA"
+          ]
+        ]
+      }
+    ],
+    "2280": [
+      {
+        "id": "6732",
+        "list": "1",
+        "party": "MOVIMIENTO CENTRO DEMOCRÁTICO",
+        "members": [
+          [
+            "MELFOR TOLEDO",
+            "DILCIA PINEDA"
+          ],
+          [
+            "MARLENE TORRES",
+            "ANIBAL ROMERO"
+          ],
+          [
+            "ALCIVAR PESANTES",
+            "ROSA ROMERO"
+          ],
+          [
+            "LEYDI PEZANTES",
+            "MODESTO GARCIA"
+          ],
+          [
+            "CRISTHIAN DOTA",
+            "MARLEN UREÑA"
+          ]
+        ]
+      }
+    ],
+    "2360": [
+      {
+        "id": "6397",
+        "list": "1",
+        "party": "MOVIMIENTO CENTRO DEMOCRÁTICO",
+        "members": [
+          [
+            "ARMANDO TITUANA",
+            "JESSICA ARMIJOS"
+          ],
+          [
+            "EVELYN TITUANA",
+            "FRANKLIN CABRERA"
+          ],
+          [
+            "JOSE LUIS ARMIJOS",
+            "MARIELA ESPINOZA ARMIJOS"
+          ],
+          [
+            "VIVIANA TORRES JARAMILLO",
+            "VITE MOGROVEJO AGUIRRE"
+          ],
+          [
+            "FLAVIO NARVAEZ ORDOÑEZ",
+            "MARY PINEDA"
+          ]
+        ]
+      },
+      {
+        "id": "8580",
+        "list": "2",
+        "party": "PARTIDO UNIDAD POPULAR",
+        "members": [
+          [
+            "NANCY CECILIA PUGLLA MACAS",
+            "ELVIS ISMAEL GONZALEZ PINEDA"
+          ],
+          [
+            "JOSE LUIS SALINAS JARAMILLO",
+            "CARMEN LILIANA GONZALEZ TORRES"
+          ],
+          [
+            "LOURDES VASQUEZ TORRES",
+            "PUGLLA TORRES ANTONIO ISMAEL"
+          ],
+          [
+            "CLAUDIO VINICIO AGUILAR MACAS",
+            "ZAPATA ORTEGA JHEIMY PATRICIA"
+          ],
+          [
+            "ANDREA ALBARRACIN SIGCHO",
+            "MARCO GUACHISACA MERCHAN"
+          ]
+        ]
+      },
+      {
+        "id": "11957",
+        "list": "17-18",
+        "party": "GENTE NUEVA",
+        "members": [
+          [
+            "JOSE PATIÑO VASQUEZ",
+            "SANDRA TAPIA TORRES"
+          ],
+          [
+            "SILVANA ESPINOZA GONZALEZ",
+            "JAIRO RODRIGO GUALAN ESPINOSA"
+          ],
+          [
+            "DANNY SEGARRA ARMIJOS",
+            "ANA MACAS MENDOZA"
+          ],
+          [
+            "MARISOL ARMIJOS ARMIJOS",
+            "MANUEL JARAMILLO PUGLLA"
+          ],
+          [
+            "EDIN TAPIA BELTRAN",
+            "MAYRA GUALAN ESPINOSA"
+          ]
+        ]
+      }
+    ],
+    "3340": [
+      {
+        "id": "6351",
+        "list": "1",
+        "party": "MOVIMIENTO CENTRO DEMOCRÁTICO",
+        "members": [
+          [
+            "MIRIAM RIVAS",
+            "ANTONIO ORDOÑEZ"
+          ],
+          [
+            "MARCELO ARMIJOS",
+            "DEYSI PINEDA"
+          ],
+          [
+            "DAYANA DEL ROCIO MURILLO",
+            "WILFRIDO RAMON"
+          ],
+          [
+            "FABIAN MAURICIO SIGCHO",
+            "JESSICA SALINAS"
+          ],
+          [
+            "VERONICA PINEDA",
+            "JHEYSON ERREYES"
+          ]
+        ]
+      },
+      {
+        "id": "8090",
+        "list": "2",
+        "party": "PARTIDO UNIDAD POPULAR",
+        "members": [
+          [
+            "LUIS GUILLERMO PACHECO PAZHARA",
+            "LIDA CRISTINA RAMON JARA"
+          ],
+          [
+            "NAYHELI DEL CISNE TOLEDO MALLA",
+            "ALEX FABIAN SOLANO DOTA"
+          ],
+          [
+            "NEICER DALTON SIGCHO RAMON",
+            "GLORIA ARMIJOS ESPINOZA"
+          ],
+          [
+            "GLORIA IRENE MALLA ARMIJOS",
+            "YONDER PATRICIO TAPIA TAPIA"
+          ],
+          [
+            "VICTOR HUGO MEDINA ARMIJOS",
+            "YANINA SALINAS ORDOÑEZ"
+          ]
+        ]
+      }
+    ],
+    "3600": [
+      {
+        "id": "7306",
+        "list": "1",
+        "party": "MOVIMIENTO CENTRO DEMOCRÁTICO",
+        "members": [
+          [
+            "CECIBEL MEJIA",
+            "MAURICIO JAPON"
+          ],
+          [
+            "WALTER ABAD MUÑOZ",
+            "ISABEL ORDOÑEZ"
+          ],
+          [
+            "ANA MONTAÑO",
+            "JHICSON CABRERA MALLA"
+          ],
+          [
+            "LUIS GUAILLAS",
+            "ANAHI MEGIA"
+          ],
+          [
+            "ALEXANDRA CELI PINEDA",
+            "JIMMY ORDOÑEZ MEJIA"
+          ]
+        ]
+      },
+      {
+        "id": "11882",
+        "list": "17-18",
+        "party": "GENTE NUEVA",
+        "members": [
+          [
+            "PACHACUTIC CONTENTO",
+            "LIGIA CONTENTO LOJA"
+          ],
+          [
+            "MAGALY GUALAN GUAILLAS",
+            "JOSE MIGUEL LOZANO"
+          ],
+          [
+            "JIMMY ORDOÑEZ SILVA",
+            "TERESA GUALAN JAPON"
+          ],
+          [
+            "DELIA GUALAN JAPON",
+            "JOSE LOZANO AMBULUDI"
+          ],
+          [
+            "LUIS ANDRADE JAPON",
+            "LAURA JAPON CONTENTO"
+          ]
+        ]
+      }
+    ],
+    "3665": [
+      {
+        "id": "6504",
+        "list": "1",
+        "party": "MOVIMIENTO CENTRO DEMOCRÁTICO",
+        "members": [
+          [
+            "ROZMAN SACA",
+            "GLORIA DOMINGUEZ"
+          ],
+          [
+            "LADY DOTA ORTEGA",
+            "JUAN SACA SACA"
+          ],
+          [
+            "JOSE AUCAY",
+            "MARISOL ARMIJOS"
+          ],
+          [
+            "ERIKA MACAS",
+            "VICTOR RODRIGUEZ"
+          ],
+          [
+            "PABLO DOMINGUEZ",
+            "LILIANA JARAMILLO"
+          ]
+        ]
+      },
+      {
+        "id": "8365",
+        "list": "2",
+        "party": "PARTIDO UNIDAD POPULAR",
+        "members": [
+          [
+            "ALEXANDRA MACAS JARAMILLO",
+            "DANIEL JARAMILLO MOROCHO"
+          ],
+          [
+            "EDWIN ISMAEL JARAMILLO CALLE",
+            "DOMINGUEZ TITUANA ROSA MATILDE"
+          ],
+          [
+            "LUZMILA ORTEGA GUILLEN",
+            "EDGAR PALACIOS GUERRERO"
+          ],
+          [
+            "MARCO BENIGNO ERREYES ORDOÑEZ",
+            "MARIELA MACAS MIRANDA"
+          ],
+          [
+            "ERIKA MIRANDA DOMINGUEZ",
+            "MOROCHO DUTAN MIGUEL FERNANDO"
+          ]
+        ]
+      },
+      {
+        "id": "10687",
+        "list": "62",
+        "party": "MOVIMIENTO CONVOCATORIA POR LA UNIDAD PROVINCIAL",
+        "members": [
+          [
+            "KAREN JANELY GUILLEN ARMIJOS",
+            "EDISON LEONARDO SACA SACA"
+          ],
+          [
+            "LEONARDO VALENTIN MACAS YUNGA",
+            "NIMIA JHOFANNY FAJARDO MACAS"
+          ],
+          [
+            "CARMITA DOMITILA MOROCHO",
+            "JOSE JAVIER ARMIJOS MACAS"
+          ],
+          [
+            "WILSON RAMIRO ORTEGA ARMIJOS",
+            "KARLA YANIRA SACA MACAS"
+          ],
+          [
+            "ROSA MARLENE ARMIJOS TOCTO",
+            "MIGUEL ERALDO CEDILLO ORDOÑEZ"
+          ]
+        ]
+      }
+    ],
+    "3815": [
+      {
+        "id": "7827",
+        "list": "1",
+        "party": "MOVIMIENTO CENTRO DEMOCRÁTICO",
+        "members": [
+          [
+            "VERONICA NAMCELA",
+            "MANUEL ARMIJOS"
+          ],
+          [
+            "JAYRO GONZALEZ PUGLLA",
+            "EUGENIA MACAS"
+          ],
+          [
+            "EDILMA PATIÑO",
+            "MARLON HIDALGO"
+          ],
+          [
+            "LEONIDAS SUQUILANDA",
+            "DAYANA ANDRADE"
+          ],
+          [
+            "BETTY MACAS",
+            "JHANDY GUALAN"
+          ]
+        ]
+      },
+      {
+        "id": "8001",
+        "list": "2",
+        "party": "PARTIDO UNIDAD POPULAR",
+        "members": [
+          [
+            "ELVIN MARCELO PALTA GARCIA",
+            "YOSSELYN MARIA LOJA CARTUCHE"
+          ],
+          [
+            "DORIS AMBULUDI GUALAN",
+            "MACAS NAMCELA RICHARD JAIRO"
+          ],
+          [
+            "KEVIN ENRIQUE MONTAÑO PUGLLA",
+            "VERONICA MALLA MENDOZA"
+          ],
+          [
+            "TANIA MARIBEL GUALAN NAMCELA",
+            "FORTUNATO BENITO OCAMPOS MACAS"
+          ],
+          [
+            "CLEVER RAMIRO GONZALEZ CABRERA",
+            "DIANA MALDONADO OCHOA"
+          ]
+        ]
+      }
+    ],
+    "310": [
+      {
+        "id": "6823",
+        "list": "1",
+        "party": "MOVIMIENTO CENTRO DEMOCRÁTICO",
+        "members": [
+          [
+            "EDMUNDO DOTA",
+            "TATIANA TITUANA"
+          ],
+          [
+            "MARICELA JAIGUA",
+            "FERNANDO CABRERA"
+          ],
+          [
+            "LUIS DOTA",
+            "YURI MATUTE"
+          ],
+          [
+            "JAZMIN ARMIJOS",
+            "VICTOR MACAS"
+          ],
+          [
+            "ALEXANDER MEJICANGO",
+            "JANELY MOROCHO"
+          ]
+        ]
+      },
+      {
+        "id": "8311",
+        "list": "2",
+        "party": "PARTIDO UNIDAD POPULAR",
+        "members": [
+          [
+            "JESSENIA MACAS MALDONADO",
+            "JOFFRE MACAS MEJICANGO"
+          ],
+          [
+            "JAMES VLADIMIR ROMERO BELTRAN",
+            "LORENA AVIGAIL DOTA PINEDA"
+          ],
+          [
+            "CELENA ELIZABET QUEZADA ROMERO",
+            "INDALECIO ZARUMA ARMIJOS"
+          ],
+          [
+            "MANUEL MALDONADO TORRES",
+            "MIRYAN ELIZABETH SUIN CONDOY"
+          ],
+          [
+            "LAURA JESUS CHICA DOTA",
+            "CRISTIAN GUILLEN ARMIJOS"
+          ]
+        ]
+      },
+      {
+        "id": "11879",
+        "list": "17-18",
+        "party": "GENTE NUEVA",
+        "members": [
+          [
+            "MARITZA MACAS CABRERA",
+            "ALEX TORRES VEGA"
+          ],
+          [
+            "GUIDO ARMIJOS MACAS",
+            "SANDRA MACAS DOTA"
+          ],
+          [
+            "MARIA QUEZADA SOLANO",
+            "JHONNY FABRICIO SOLANO"
+          ],
+          [
+            "JUAN MANUEL JAIGUA",
+            "SAMANTHA ORDOÑEZ ARMIJOS"
+          ],
+          [
+            "MONICA ALVARRACIN DOTA",
+            "DANNY ERREYES CONTENTO"
+          ]
+        ]
+      }
+    ],
+    "4145": [
+      {
+        "id": "6822",
+        "list": "1",
+        "party": "MOVIMIENTO CENTRO DEMOCRÁTICO",
+        "members": [
+          [
+            "MARICRUZ GODOY",
+            "MARIO RAMON"
+          ],
+          [
+            "JOSE GONZALEZ",
+            "NAYELI MEDINA"
+          ],
+          [
+            "DIANA ARMIJOS",
+            "MARLON PIEDRA"
+          ],
+          [
+            "CRISTHIAN GUALAN",
+            "DORIS CABRERA"
+          ],
+          [
+            "MARLENE CABRERA",
+            "LUIS LLANES"
+          ]
+        ]
+      },
+      {
+        "id": "8704",
+        "list": "2",
+        "party": "PARTIDO UNIDAD POPULAR",
+        "members": [
+          [
+            "JHOSELYN GONZALEZ GONZALEZ",
+            "ALVARADO MORA MARLON ESTUARDO"
+          ],
+          [
+            "ANGEL ALVARO MEDINA SOSORANGA",
+            "HUELEDEL GUALAN JESSICA"
+          ],
+          [
+            "GLADYS SONIA GONZALEZ SARANGO",
+            "GONZALEZ TAPIA RONALD GONZALO"
+          ],
+          [
+            "LUIS MONFILIO SARANGO ARMIJOS",
+            "PAQUI PAQUI ANA MARIA"
+          ],
+          [
+            "LORENA NAYELI PINEDA ALVARADO",
+            "MEDINA ZOSORANGA JOSE"
+          ]
+        ]
+      },
+      {
+        "id": "11989",
+        "list": "17-18",
+        "party": "GENTE NUEVA",
+        "members": [
+          [
+            "JADY GONZALEZ SARANGO",
+            "JORGE ARMANDO MOROCHO MORA"
+          ],
+          [
+            "ALVARO JAPA PAQUI",
+            "MARIA GONZALEZ GONZALEZ"
+          ],
+          [
+            "GUDELIA CABRERA CABRERA",
+            "RONNY ORLANDO RAMON MONTAÑO"
+          ],
+          [
+            "MAXIMO EMILIANO GUAMAN",
+            "LIVIA CABRERA GONZALEZ"
+          ],
+          [
+            "MELISA CABRERA GONZALEZ",
+            "REINALDO LLANES GODOY"
+          ]
+        ]
+      }
+    ]
+  }
+}

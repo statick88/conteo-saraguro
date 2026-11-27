@@ -1,0 +1,32 @@
+services:
+  app:
+    build: .
+    environment:
+      CONTEO_CANTON: saraguro
+      DATABASE_URL: postgresql://conteo@db:5432/conteo
+      PGPASSWORD: ${CONTEO_DB_PASSWORD:?Set CONTEO_DB_PASSWORD before starting Compose}
+    ports:
+      - "127.0.0.1:${CONTEO_PORT:-8765}:8765"
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8765/results', timeout=3).close()"]
+      interval: 5s
+      timeout: 4s
+      retries: 10
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: conteo
+      POSTGRES_DB: conteo
+      POSTGRES_PASSWORD: ${CONTEO_DB_PASSWORD:?Set CONTEO_DB_PASSWORD before starting Compose}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: [CMD, pg_isready, -h, 127.0.0.1, -U, conteo, -d, conteo]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+volumes:
+  postgres-data:

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es-EC"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Panel de actas · Conteo</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f4ef;color:#172b25;font:1rem/1.5 system-ui,sans-serif}header{background:#172b25;color:white}header div,main{max-width:1120px;margin:auto;padding:16px}header div,.actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}h1{font-size:clamp(2rem,5vw,3rem);margin:.1em 0}h2,h3,p{margin:0 0 .5em}.muted{color:#39534a}.card{padding:16px;margin:14px 0;background:#fff;border:1px solid #9baea3;border-radius:12px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.filters,.counts{grid-template-columns:repeat(4,minmax(0,1fr))}.grid[hidden]{display:none}.counts>div,.meter{border:1px solid #9baea3;border-radius:8px;padding:12px;min-width:0}.counts strong{display:block;font-size:1.5rem}.counts p{margin:0}.meter progress{display:block;width:100%;height:16px;accent-color:#204d39}.meter h3{font-size:1rem}.application-actions{justify-content:flex-start;margin-top:12px}label{display:block;font-weight:700}input,select,button{font:inherit;min-height:44px;border:1px solid #596d63;border-radius:8px;padding:8px;color:#172b25;background:white}input,select{width:100%;margin-top:4px}button{cursor:pointer;font-weight:700}button:disabled{opacity:.6}.primary{background:#204d39;color:#fff}:focus-visible{outline:3px solid #985008;outline-offset:3px}.items{list-style:none;padding:0;margin:0}.items li{padding:10px 0;border-top:1px solid #9baea3}.items li p{margin:3px 0}.state{display:inline-block;padding:3px 8px;border-radius:6px;background:#e1eee5;font-weight:700}.state[data-state=disputed]{background:#ffedcb;color:#6b3b10}table{width:100%;table-layout:fixed;border-collapse:collapse}th,td{padding:6px;text-align:left;border-bottom:1px solid #9baea3;overflow-wrap:anywhere}.number{text-align:right;font-variant-numeric:tabular-nums}dialog{max-width:min(750px,calc(100% - 24px));max-height:90dvh;border:1px solid #596d63;border-radius:12px;color:#172b25;padding:16px}dialog::backdrop{background:#172b2599}dialog article{margin:14px 0}@media(max-width:700px){.filters,.counts{grid-template-columns:repeat(2,minmax(0,1fr))}.workspace{grid-template-columns:1fr}}@media(max-width:420px){.meters{grid-template-columns:1fr}}
+</style>
+<header><div><strong>CONTEO · LOJA</strong><span>Piloto local · datos ficticios</span></div></header>
+<main><p><a href="/">Inicio</a> · <a href="/pilot/registro">Registrar acta de prueba</a></p><h1>Panel de actas</h1><p>Consulta el avance y las diferencias guardadas en el piloto. No son resultados oficiales.</p>
+<section class="card" aria-labelledby="filters-title"><h2 id="filters-title">Territorio y dignidad</h2><div class="grid filters"><div><label for="canton">Cantón</label><select id="canton"></select></div><div><label for="parish">Parroquia</label><select id="parish"></select></div><div><label for="dignity">Dignidad</label><select id="dignity"><option value="mayor">Alcaldía</option><option value="province">Prefectura y viceprefectura</option><option value="council">Concejo urbano</option><option value="council-rural">Concejo rural</option><option value="parish">Junta parroquial rural</option></select></div><div><label for="search">Mesa o número de acta original</label><input id="search" type="search" autocomplete="off"></div></div><div class="actions application-actions"><button id="province" type="button">Ver toda la provincia</button><button id="refresh" class="primary" type="button">Actualizar panel</button></div><p id="scope" class="muted"></p></section>
+<p id="message" role="status" aria-atomic="true"></p>
+<section class="card" aria-labelledby="progress-title"><h2 id="progress-title">Estado de captura</h2><div class="grid counts" id="counts" hidden><div><p>Registradas, sin corroborar</p><strong id="registered"></strong></div><div><p>Corroboradas</p><strong id="corroborated"></strong></div><div><p>Con diferencias</p><strong id="disputed"></strong></div><div><p>Sin registrar</p><strong id="missing"></strong></div></div>
+<div class="grid meters" id="meters" hidden><div class="meter"><h3 id="registry-title">Registro de actas</h3><p id="registry-note"></p><progress id="registry-meter" aria-labelledby="registry-title" aria-describedby="registry-note"></progress></div><div class="meter"><h3 id="verification-title">Corroboración de actas</h3><p id="verification-note"></p><progress id="verification-meter" aria-labelledby="verification-title" aria-describedby="verification-note"></progress></div></div><p id="unassigned" class="muted"></p></section>
+<div class="grid workspace"><section class="card" aria-labelledby="acts-title"><h2 id="acts-title">Actas y diferencias</h2><p class="muted">Las diferencias aparecen primero. El historial muestra la captura original y las observaciones por separado.</p><label for="status">Estado</label><select id="status"><option value="">Todos los estados</option><option value="disputed">Con diferencias</option><option value="registered">Registradas, sin corroborar</option><option value="corroborated">Corroboradas</option><option value="missing">Sin registrar</option></select><p id="list-note"></p><ul id="acts" class="items"></ul></section>
+<section class="card" aria-labelledby="votes-title"><h2 id="votes-title">Subtotal corroborado</h2><p class="muted">Por código de opción ficticia, blancos y nulos. No incluye actas con diferencias ni asigna candidaturas o movimientos a una mesa.</p><table><caption id="results-note"></caption><thead><tr><th scope="col">Opción</th><th class="number" scope="col">Votos</th></tr></thead><tbody id="results"></tbody></table></section></div></main>
+<dialog id="detail" aria-labelledby="detail-title"><h2 id="detail-title">Historial del acta</h2><div id="history" aria-live="polite"></div><form method="dialog"><button autofocus>Cerrar historial</button></form></dialog>
+<script id="panel-territory" type="application/json">__PANEL_TERRITORY__</script>
+<script>
+const q=id=>document.getElementById(id);
+const territory=JSON.parse(q('panel-territory').textContent);
+const cantons=new Map(territory.map(([id,name])=>[id,name]));
+const parishes=new Map(territory.flatMap(([id,,units])=>units.map(([key,name])=>[id+'|'+key,name])));
+const labels={registered:'Registrada, sin corroborar',corroborated:'Corroborada',disputed:'Diferencia por revisar',missing:'Sin registrar'};
+const report=q('message');let snapshot=null, loading=false, historyToken=0;
+const elem=(tag,text)=>{const node=document.createElement(tag);node.textContent=text??'';return node;};
+function setOptions(id,defaultLabel,values){q(id).replaceChildren(new Option(defaultLabel,''),...values.map(([key,label])=>new Option(label,key)));}
+function syncParishes(){const canton=q('canton').value;setOptions('parish','Todas las parroquias',[...parishes].filter(([key])=>!canton||key.startsWith(canton+'|')).map(([key,name])=>[key,canton?name:cantons.get(key.split('|')[0])+' · '+name]));}
+function showScope(){const parish=q('parish').value,canton=q('canton').value||parish.split('|')[0];q('scope').textContent=[parish?'Nivel parroquial':canton?'Nivel cantonal':'Nivel provincial','Loja',cantons.get(canton),parishes.get(parish),q('dignity').selectedOptions[0].text].filter(Boolean).join(' · ');}
+function setMeter(id,done,total){q(id+'-meter').max=total;q(id+'-meter').value=done;q(id+'-note').textContent=`${done} de ${total}. Pendientes: ${total-done}.`;}
+function voteEntries(votes){return [...Object.entries(votes.options),['Votos blancos',votes.blanks],['Votos nulos',votes.nulls]];}
+function resultRows(totals){return [...totals].map(([label,votes])=>{const row=elem('tr'),number=elem('td',votes);number.className='number';row.append(elem('td',label),number);return row;});}
+async function openHistory(unit){
+ const token=++historyToken,history=q('history'),dialog=q('detail');history.textContent='Consultando historial…';dialog.showModal();
+ const key=new URLSearchParams({process:snapshot.process,mesa:unit.mesa,dignity:unit.dignity});
+ try{
+  const response=await fetch('/pilot/actas-confirmadas?'+key,{signal:AbortSignal.timeout(8000)});if(!response.ok)throw new Error();
+  const evidence=await response.json();if(token!==historyToken||!dialog.open)return;
+  history.replaceChildren(elem('p',`${unit.mesa} · ${cantons.get(unit.canton)} · ${parishes.get(unit.canton+'|'+unit.parish)}`));
+  const original=new Map(voteEntries(evidence.canonical.votes));
+  for(const item of [evidence.canonical,...evidence.observations]){
+   const article=elem('article'),incoming=new Map(voteEntries(item.votes)),table=elem('table');
+   article.append(elem('h3',`${labels[item.status]??'Captura original'} · ${item.act}`));
+   const header=table.createTHead().insertRow();for(const label of (item.status?['Campo','Original','Observación']:['Campo','Registrado'])){const th=elem('th',label);th.scope='col';header.append(th);}
+   const body=table.createTBody();for(const name of new Set([...original.keys(),...incoming.keys()])){
+    const row=body.insertRow(),old=original.get(name),next=incoming.get(name);row.append(elem('td',name),elem('td',old??'—'));
+    if(item.status)row.append(elem('td',old===next?next??'—':`${next??'No consta'} · difiere`));
+   }article.append(table);history.append(article);
+  }
+ }catch{if(token===historyToken&&dialog.open)history.textContent='No se pudo consultar el historial. Cierra la ventana y vuelve a intentar.';}
+}
+function render(){
+ showScope();const rows=(snapshot?.units??[]).filter(unit=>(!q('canton').value||unit.canton===q('canton').value)&&(!q('parish').value||unit.canton+'|'+unit.parish===q('parish').value)&&unit.dignity===q('dignity').value);
+ if(!loading&&snapshot)report.textContent=rows.length?`${rows.length} combinaciones de mesa y dignidad esperadas en este piloto.`:'Total esperado no definido para esta selección. No se muestra porcentaje.';
+ q('counts').hidden=q('meters').hidden=!rows.length;
+ const counts=Object.fromEntries(Object.keys(labels).map(state=>[state,rows.filter(unit=>unit.status===state).length]));
+ for(const [state,count] of Object.entries(counts))q(state).textContent=count;
+ if(rows.length){setMeter('registry',rows.length-counts.missing,rows.length);setMeter('verification',counts.corroborated,rows.length);}
+ q('unassigned').textContent=snapshot?.unassigned?`Capturas sin asignación en el piloto provincial: ${snapshot.unassigned}. No se incluyen en el avance.`:'';
+ const query=q('search').value.trim().toUpperCase(), status=q('status').value;
+ const visible=rows.filter(unit=>(!status||status===unit.status)&&(!query||unit.mesa.includes(query)||unit.act?.includes(query))).sort((a,b)=>(b.status==='disputed')-(a.status==='disputed'));
+ q('list-note').textContent=snapshot?(visible.length?`${visible.length} en el listado. La búsqueda y el estado no cambian el total de las barras.`:'No hay unidades de prueba con estos filtros.'):'Sin datos disponibles.';
+ q('acts').replaceChildren(...visible.map(unit=>{
+  const row=elem('li'),state=elem('span',labels[unit.status]);state.className='state';state.dataset.state=unit.status;
+  row.append(state,elem('p',`${unit.mesa} · ${cantons.get(unit.canton)} / ${parishes.get(unit.canton+'|'+unit.parish)}${unit.act?' · '+unit.act:''}`));
+  if(unit.act){const action=elem('button','Ver historial de '+unit.mesa);action.type='button';action.onclick=()=>openHistory(unit);row.append(action);}return row;
+ }));
+ const totals=new Map();for(const unit of rows)if(unit.status==='corroborated')for(const [key,votes] of voteEntries(unit.votes))totals.set(key,(totals.get(key)??0)+votes);
+ q('results-note').textContent=counts.corroborated?`Actas corroboradas incluidas: ${counts.corroborated}.`:'Sin actas corroboradas para este subtotal.';q('results').replaceChildren(...resultRows(totals));
+}
+async function refresh(){
+ loading=true;q('refresh').disabled=true;report.textContent='Consultando el avance…';
+ try{const response=await fetch('/pilot/panel/datos',{signal:AbortSignal.timeout(8000)});if(!response.ok)throw new Error();snapshot=await response.json();}
+ catch{snapshot=null;report.textContent='No se pudo consultar el avance. Usa Actualizar panel para volver a intentar.';}
+ finally{loading=false;q('refresh').disabled=false;render();}
+}
+setOptions('canton','Todos los cantones',[...cantons]);syncParishes();showScope();
+q('canton').onchange=()=>{syncParishes();render();};q('province').onclick=()=>{q('canton').value='';syncParishes();render();};
+for(const id of ['parish','dignity','status'])q(id).onchange=render;
+q('search').oninput=render;q('refresh').onclick=refresh;refresh();
+</script></html>
