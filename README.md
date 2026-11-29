@@ -12,7 +12,7 @@ Set-ExecutionPolicy -Scope Process Bypass
 .\installers\windows\install.ps1
 ```
 
-El instalador copia el piloto a `%LOCALAPPDATA%\Conteo\Saraguro`, genera localmente `CONTEO_DB_PASSWORD` en un archivo `.env` no versionado y abre `http://127.0.0.1:8765`. No habilita captura electoral real.
+El instalador copia el piloto a `%LOCALAPPDATA%\Conteo\Saraguro`, genera en el `.env` local no versionado la contraseña PostgreSQL, el secreto de sesión y una cuenta administrativa inicial. Muestra la contraseña inicial una sola vez: guárdela en un gestor de contraseñas. Abre `http://127.0.0.1:8765`. No habilita captura electoral real.
 
 ## Instalaciones cantonales del piloto
 

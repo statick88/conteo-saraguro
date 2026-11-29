@@ -8,6 +8,9 @@ class WindowsInstallerTests(unittest.TestCase):
         self.assertIn("saraguro", script)
         self.assertIn("Docker Desktop", script)
         self.assertIn("CONTEO_DB_PASSWORD", script)
+        self.assertIn("CONTEO_SESSION_SECRET", script)
+        self.assertIn("CONTEO_BOOTSTRAP_ADMIN_USERNAME", script)
+        self.assertIn("CONTEO_BOOTSTRAP_ADMIN_PASSWORD", script)
         self.assertIn("docker compose", script)
         self.assertIn("$env:LOCALAPPDATA", script)
 
