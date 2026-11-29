@@ -15,6 +15,13 @@ class WindowsExecutableTests(unittest.TestCase):
         self.assertNotIn('Source: "..\\..\\*"', script)
         self.assertNotIn('DestDir: "{localappdata}', script)
 
+    def test_installer_fails_when_the_embedded_script_fails(self):
+        script = (Path(__file__).parents[1] / "installers" / "windows" / "conteo-saraguro.iss").read_text()
+        self.assertIn("procedure CurStepChanged", script)
+        self.assertIn("ResultCode <> 0", script)
+        self.assertIn("RaiseException", script)
+        self.assertNotIn("[Run]", script)
+
     def test_workflow_compiles_and_publishes_the_executable(self):
         workflow = (Path(__file__).parents[1] / ".github" / "workflows" / "build-windows-installer.yml").read_text()
         self.assertIn("windows-latest", workflow)

@@ -39,5 +39,18 @@ Source: "..\..\fixtures\*"; DestDir: "{tmp}\{#PayloadDir}\fixtures"; Flags: igno
 Source: "..\..\design\saraguro-actas\01-captura.html"; DestDir: "{tmp}\{#PayloadDir}\design\saraguro-actas"; Flags: ignoreversion
 Source: "install.ps1"; DestDir: "{tmp}\{#PayloadDir}\installers\windows"; Flags: ignoreversion
 
-[Run]
-Filename: "{sys}\WindowsPowerShell\v1.0\powershell.exe"; Parameters: "-NoProfile -ExecutionPolicy Bypass -File ""{tmp}\{#PayloadDir}\installers\windows\install.ps1"""; StatusMsg: "Instalando Conteo Saraguro con Docker Desktop..."; Flags: waituntilterminated
+[Code]
+procedure CurStepChanged(CurStep: TSetupStep);
+var
+  ResultCode: Integer;
+begin
+  if CurStep = ssPostInstall then begin
+    WizardForm.StatusLabel.Caption := 'Instalando Conteo Saraguro con Docker Desktop...';
+    if not Exec(ExpandConstant('{sys}\WindowsPowerShell\v1.0\powershell.exe'),
+      '-NoProfile -ExecutionPolicy Bypass -File "' + ExpandConstant('{tmp}\{#PayloadDir}\installers\windows\install.ps1') + '"',
+      '', SW_HIDE, ewWaitUntilTerminated, ResultCode) then
+      RaiseException('No se pudo iniciar el instalador de Conteo Saraguro.')
+    else if ResultCode <> 0 then
+      RaiseException(Format('La instalación de Conteo Saraguro falló (código %d).', [ResultCode]));
+  end;
+end;
